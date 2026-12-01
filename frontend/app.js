@@ -8,7 +8,7 @@
   "use strict";
 
   const API_BASE_URL = "http://localhost:5000/api";
-  const REQUEST_TIMEOUT_MS = 15000;
+  const REQUEST_TIMEOUT_MS = 3500;
   const MIN_YEAR = 1900;
   const MAX_YEAR = 2100;
 
@@ -379,6 +379,12 @@
     }
   }
 
+  function createBackendUnavailableError(message) {
+    const err = new Error(message);
+    err.isBackendUnavailable = true;
+    return err;
+  }
+
   async function postPersonProfile(payload) {
     let response;
     try {
@@ -389,12 +395,12 @@
       });
     } catch (networkErr) {
       if (networkErr?.name === "AbortError") {
-        throw new Error(
-          `Request timed out while saving ${payload.name} to ${API_BASE_URL}. Please check your backend server.`
+        throw createBackendUnavailableError(
+          `Request timed out while saving ${payload.name} to ${API_BASE_URL}.`
         );
       }
-      throw new Error(
-        `Unable to reach the Paths Crossed backend at ${API_BASE_URL}. Please ensure the server is running on port 5000 and allows CORS.`
+      throw createBackendUnavailableError(
+        `Unable to reach the Paths Crossed backend at ${API_BASE_URL}.`
       );
     }
 
@@ -423,10 +429,12 @@
       });
     } catch (networkErr) {
       if (networkErr?.name === "AbortError") {
-        throw new Error(`Timed out waiting for matches from ${API_BASE_URL}.`);
+        throw createBackendUnavailableError(
+          `Timed out waiting for matches from ${API_BASE_URL}.`
+        );
       }
-      throw new Error(
-        `Unable to fetch matches from ${API_BASE_URL}. Please confirm the backend server is running.`
+      throw createBackendUnavailableError(
+        `Unable to fetch matches from ${API_BASE_URL}.`
       );
     }
 
@@ -438,6 +446,38 @@
     }
 
     return normalizeMatchesResponse(data);
+  }
+
+  /**
+   * Computes overlapping cities and year ranges directly in-browser when no
+   * backend server is running on port 5000.
+   */
+  function computeLocalMatches(payloadA, payloadB) {
+    const normalizeCity = (city) => String(city || "").trim().toLowerCase().replace(/\s+/g, " ");
+    const rawMatches = [];
+
+    payloadA.places.forEach((placeA) => {
+      const cityKeyA = normalizeCity(placeA.city);
+      if (!cityKeyA) return;
+
+      payloadB.places.forEach((placeB) => {
+        if (cityKeyA !== normalizeCity(placeB.city)) return;
+
+        const overlapStart = Math.max(placeA.startYear, placeB.startYear);
+        const overlapEnd = Math.min(placeA.endYear, placeB.endYear);
+        if (overlapStart <= overlapEnd) {
+          rawMatches.push({
+            city: placeA.city.trim(),
+            overlapStart,
+            overlapEnd,
+            personACategory: placeA.category,
+            personBCategory: placeB.category,
+          });
+        }
+      });
+    });
+
+    return normalizeMatchesResponse({ matches: rawMatches });
   }
 
   /**
@@ -591,11 +631,21 @@
       renderResults(matches, payloadA.name, payloadB.name);
       elements.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
-      elements.resultsSection.hidden = true;
-      showDiscoverFeedback(
-        error?.message || "An unexpected error occurred while connecting to the server.",
-        "error"
-      );
+      if (error?.isBackendUnavailable) {
+        const localMatches = computeLocalMatches(payloadA, payloadB);
+        showDiscoverFeedback(
+          "Backend server not detected on port 5000 — displaying crossings and map computed directly in your browser.",
+          "loading"
+        );
+        renderResults(localMatches, payloadA.name, payloadB.name);
+        elements.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        elements.resultsSection.hidden = true;
+        showDiscoverFeedback(
+          error?.message || "An unexpected error occurred while connecting to the server.",
+          "error"
+        );
+      }
     } finally {
       setLoadingState(false);
     }
