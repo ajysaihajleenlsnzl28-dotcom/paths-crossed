@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paths Crossed — 赤い糸 | Discover Your Connection</title>
+  <meta
+    name="description"
+    content="Some strangers were always meant to meet. Discover the invisible connections hidden in two people's life journeys."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Shippori+Mincho:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Cursor Light Glow -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Continuous Falling Sakura & Fireflies Canvas (full viewport, subtle & non-blocking) -->
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Continuous Akai Ito (Crimson Thread) Backbone Motif -->
+  <div class="akai-ito-rail" aria-hidden="true">
+    <span class="akai-ito-rail__glow"></span>
+  </div>
+
+  <!-- Top Minimal Editorial Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand" aria-label="Paths Crossed home">
+        <span class="brand__kanji" lang="ja">赤い糸</span>
+        <span class="brand__divider" aria-hidden="true"></span>
+        <span class="brand__name">Paths Crossed</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#profiles" class="site-nav__link">Journeys</a>
+        <a href="#results" class="site-nav__link">Crossings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. OPENING HERO SECTION: Nocturnal Sakura Garden -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <!-- Illustrated Nocturnal Sakura Garden Scene (No shrine gate; open moonlit horizon) -->
+      <div class="hero-scene" aria-hidden="true">
+        <svg
+          class="hero-scene__svg"
+          viewBox="0 0 1440 860"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <!-- Sky & Horizon Gradients (Luminous Nocturnal Crimson Twilight) -->
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#220610" />
+              <stop offset="45%" stop-color="#390C1C" />
+              <stop offset="80%" stop-color="#511227" />
+              <stop offset="100%" stop-color="#2C0814" />
+            </linearGradient>
+
+            <!-- Full Moon Halo -->
+            <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF7FA" stop-opacity="0.98" />
+              <stop offset="22%" stop-color="#FFD6E0" stop-opacity="0.62" />
+              <stop offset="52%" stop-color="#FF597D" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#FF597D" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Drifting Valley Mist -->
+            <linearGradient id="valleyMist" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFB7C5" stop-opacity="0.06" />
+              <stop offset="35%" stop-color="#FFB7C5" stop-opacity="0.2" />
+              <stop offset="68%" stop-color="#FFB7C5" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#FFB7C5" stop-opacity="0.05" />
+            </linearGradient>
+
+            <!-- Stone Lantern Candle Glow (Radiant & Warm) -->
+            <radialGradient id="lanternOuterGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE9A8" stop-opacity="0.72" />
+              <stop offset="28%" stop-color="#FFAE6D" stop-opacity="0.44" />
+              <stop offset="62%" stop-color="#FF8359" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#FF8359" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFDF0" stop-opacity="1" />
+              <stop offset="22%" stop-color="#FFE9A8" stop-opacity="0.95" />
+              <stop offset="52%" stop-color="#FFAE6D" stop-opacity="0.58" />
+              <stop offset="82%" stop-color="#FF8359" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#FF8359" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="lanternGroundSpill" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE9A8" stop-opacity="0.34" />
+              <stop offset="55%" stop-color="#FF9B5E" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#FF8359" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Urushi Bark Gradients for Realistic Sakura Trunks -->
+            <linearGradient id="barkPrimary" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2D0C16" />
+              <stop offset="28%" stop-color="#170409" />
+              <stop offset="100%" stop-color="#0B0104" />
+            </linearGradient>
+            <linearGradient id="barkSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#280912" />
+              <stop offset="50%" stop-color="#160308" />
+              <stop offset="100%" stop-color="#0D0104" />
+            </linearGradient>
+
+            <!-- Mountain Silhouettes -->
+            <linearGradient id="mtnFar" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5B152C" />
+              <stop offset="100%" stop-color="#340917" />
+            </linearGradient>
+            <linearGradient id="mtnMid" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#440E20" />
+              <stop offset="100%" stop-color="#270611" />
+            </linearGradient>
+            <linearGradient id="hillNear" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#330A17" />
+              <stop offset="100%" stop-color="#20050E" />
+            </linearGradient>
+
+            <!-- Subtle Crimson Thread Glow -->
+            <filter id="threadGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="12" />
+            </filter>
+          </defs>
+
+          <!-- Night Sky -->
+          <rect width="1440" height="860" fill="url(#skyGrad)" />
+
+          <!-- Subtle Nocturnal Stars -->
+          <g fill="#FFF7FA" opacity="0.45">
+            <circle cx="130" cy="110" r="1.1" />
+            <circle cx="240" cy="75" r="0.9" />
+            <circle cx="380" cy="145" r="1.2" />
+            <circle cx="515" cy="88" r="0.8" />
+            <circle cx="645" cy="128" r="1.1" />
+            <circle cx="790" cy="70" r="1" />
+            <circle cx="1180" cy="95" r="1.2" />
+            <circle cx="1295" cy="150" r="0.9" />
+            <circle cx="1370" cy="82" r="1.1" />
+            <circle cx="185" cy="215" r="0.8" />
+            <circle cx="460" cy="205" r="1" />
+          </g>
+
+          <!-- Full Moon & Rose-Crimson Halo -->
+          <g class="scene-moon">
+            <circle cx="910" cy="215" r="210" fill="url(#moonHalo)" />
+            <circle cx="910" cy="215" r="64" fill="#FFF7FA" />
+            <circle cx="894" cy="203" r="14" fill="#FFE6EE" opacity="0.28" />
+            <circle cx="928" cy="230" r="9" fill="#FFE6EE" opacity="0.22" />
+          </g>
+
+          <!-- Distant Mountain Range (Open, intimate horizon; no shrine gate) -->
+          <path
+            d="M0,565 Q180,455 370,515 T740,475 Q920,420 1120,490 T1440,465 L1440,860 L0,860 Z"
+            fill="url(#mtnFar)"
+          />
+
+          <!-- Drifting Valley Mist Layer 1 -->
+          <path
+            class="scene-mist scene-mist--slow"
+            d="M-60,545 Q240,510 520,548 T1100,530 T1500,552 L1500,635 L-60,635 Z"
+            fill="url(#valleyMist)"
+            filter="url(#softBlur)"
+          />
+
+          <!-- Midground Obsidian-Crimson Ridges -->
+          <path
+            d="M0,625 Q210,550 430,600 T870,565 Q1110,530 1440,595 L1440,860 L0,860 Z"
+            fill="url(#mtnMid)"
+          />
+
+          <!-- Drifting Valley Mist Layer 2 -->
+          <path
+            class="scene-mist scene-mist--fast"
+            d="M-80,615 Q310,585 690,620 T1480,602 L1480,690 L-80,690 Z"
+            fill="url(#valleyMist)"
+            filter="url(#softBlur)"
+          />
+
+          <!-- Foreground Garden Hillside & Subtle Stone Pathway -->
+          <path
+            d="M0,715 Q340,670 680,712 T1440,685 L1440,860 L0,860 Z"
+            fill="url(#hillNear)"
+          />
+          <path
+            d="M110,860 Q180,785 265,755 Q345,728 455,730 L515,745 Q385,752 300,795 Q245,824 220,860 Z"
+            fill="#421020"
+            opacity="0.9"
+          />
+          <!-- Stepping Stones along left path -->
+          <g fill="#59172C" opacity="0.9">
+            <ellipse cx="222" cy="825" rx="28" ry="8" />
+            <ellipse cx="272" cy="792" rx="24" ry="7" />
+            <ellipse cx="328" cy="768" rx="21" ry="6" />
+            <ellipse cx="386" cy="750" rx="18" ry="5" />
+          </g>
+
+          <!-- Traditional Stone Lantern (Tōrō) on the Left Path — Bright Warm Candlelight -->
+          <g class="scene-lantern" transform="translate(194, 588)">
+            <!-- Ground Light Spill on Stone Path -->
+            <ellipse cx="42" cy="176" rx="115" ry="28" fill="url(#lanternGroundSpill)" />
+            <!-- Layered Radiant Candle Halo -->
+            <circle class="lantern-halo" cx="40" cy="64" r="168" fill="url(#lanternOuterGlow)" />
+            <circle class="lantern-flame" cx="40" cy="64" r="108" fill="url(#lanternGlow)" />
+            <!-- Base & Pedestal (Kiso & Sao) -->
+            <path d="M14,170 L66,170 L58,154 L22,154 Z" fill="#2A0912" />
+            <path d="M29,96 L51,96 L49,154 L31,154 Z" fill="#23070F" />
+            <!-- Middle Platform (Chūdai) with warm top/bottom bounce -->
+            <path d="M12,96 L68,96 L60,84 L20,84 Z" fill="#320C17" />
+            <line x1="20" y1="84.5" x2="60" y2="84.5" stroke="#FFE9A8" stroke-opacity="0.48" stroke-width="1.2" />
+            <!-- Firebox (Hibukuro) & Bright Shoji Window -->
+            <rect x="21" y="47" width="38" height="37" rx="1" fill="#260710" />
+            <rect class="lantern-core" x="26" y="51" width="28" height="29" rx="2" fill="#FFF7D6" />
+            <rect x="26" y="51" width="28" height="29" rx="2" fill="none" stroke="#FFE9A8" stroke-width="1.5" stroke-opacity="0.85" />
+            <!-- Delicate Wooden Lattice -->
+            <rect x="38.5" y="51" width="3" height="29" fill="#2B0812" opacity="0.82" />
+            <rect x="26" y="64" width="28" height="2.4" fill="#2B0812" opacity="0.72" />
+            <!-- Curved Pagoda Roof (Kasa) with warm inner glow rim -->
+            <path d="M0,49 Q20,40 40,22 Q60,40 80,49 L68,53 Q40,39 12,53 Z" fill="#2E0B15" />
+            <path d="M14,51 Q40,38 66,51" fill="none" stroke="#FFE9A8" stroke-opacity="0.52" stroke-width="1.3" />
+            <!-- Finial (Hōju) -->
+            <path d="M32,27 Q40,11 48,27 Z" fill="#3B0F1C" />
+            <circle cx="40" cy="15" r="4.5" fill="#461322" />
+          </g>
+
+          <!-- Center-Right Sakura Tree (Organic Gnarled Trunk & Layered Blossom Clusters) -->
+          <g class="sakura-tree sakura-tree--mid">
+            <!-- Deep Shadow Foliage Back-Layer -->
+            <g fill="#8A213E" opacity="0.78">
+              <path d="M715,382 C700,348 730,315 768,318 C786,282 835,274 868,295 C896,268 948,274 968,308 C1006,304 1044,330 1038,365 C1028,395 985,405 948,396 C916,412 872,406 844,390 C802,408 734,406 715,382 Z" />
+            </g>
+
+            <!-- Organic Tapered Trunk, Forked Limbs & Twigs -->
+            <path
+              d="M904,718 C912,670 916,620 912,568 C908,518 898,476 878,438 C862,406 838,384 804,364 C778,350 756,348 734,352 L738,359 C764,358 788,364 812,378 C842,396 862,422 874,454 C884,482 888,518 886,568 C884,622 874,672 858,718 Z"
+              fill="url(#barkSecondary)"
+            />
+            <path
+              d="M888,478 C916,434 948,402 994,376 C1008,368 1022,364 1034,364 L1031,356 C1012,356 992,364 972,376 C934,398 902,430 878,468 Z"
+              fill="url(#barkSecondary)"
+            />
+            <path
+              d="M876,436 C878,390 866,348 840,314 L847,310 C876,345 890,388 890,434 Z"
+              fill="#170409"
+            />
+            <!-- Subtle Moonlit Bark Rim -->
+            <path
+              d="M878,438 C862,406 838,384 804,364 M890,468 C918,426 952,394 996,370"
+              fill="none"
+              stroke="#FFB7C5"
+              stroke-opacity="0.24"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+
+            <!-- Mid-tone Organic Sakura Canopy Clouds -->
+            <g fill="#D95278" opacity="0.88">
+              <path d="M708,376 C698,350 724,326 756,330 C772,308 812,306 832,326 C856,312 894,322 904,348 C932,344 962,360 956,384 C934,398 892,396 864,386 C836,400 794,398 768,386 C740,394 716,390 708,376 Z" />
+              <path d="M924,374 C918,348 946,324 980,328 C1002,312 1044,320 1054,348 C1062,374 1036,392 1002,388 C974,396 932,392 924,374 Z" />
+              <path d="M792,316 C788,288 818,266 854,270 C878,254 924,262 938,292 C948,318 916,338 880,334 C848,342 800,336 792,316 Z" />
+            </g>
+
+            <!-- Moonlit Upper Blossom Ridges -->
+            <g fill="#FF9EB5" opacity="0.9">
+              <path d="M726,356 C722,336 746,318 776,322 C796,304 834,306 850,328 C824,344 776,348 726,356 Z" />
+              <path d="M806,302 C806,278 836,260 870,266 C894,254 928,268 932,292 C904,306 848,310 806,302 Z" />
+              <path d="M940,352 C940,330 968,314 1000,320 C1024,312 1048,328 1046,348 C1020,360 970,360 940,352 Z" />
+            </g>
+
+            <!-- Silvered Pale Blossom Tips -->
+            <g fill="#FFD6E0" opacity="0.78">
+              <path d="M816,286 C824,268 852,258 878,266 C896,260 916,270 918,284 C892,282 850,282 816,286 Z" />
+              <path d="M742,338 C748,324 770,316 792,322 C776,332 758,338 742,338 Z" />
+              <path d="M962,334 C972,318 1000,314 1020,326 C1002,332 982,336 962,334 Z" />
+            </g>
+          </g>
+
+          <!-- Primary Right Sakura Tree Overarching the Couple's Bench -->
+          <g class="sakura-tree sakura-tree--right">
+            <!-- Deep Shadow Canopy Base (creates depth behind branches) -->
+            <g fill="#6E1730" opacity="0.86">
+              <path d="M718,248 C706,204 748,166 802,172 C832,126 908,112 964,142 C1016,96 1114,94 1172,140 C1232,110 1324,128 1368,184 C1422,190 1460,236 1448,296 C1442,346 1396,386 1334,376 C1286,388 1236,368 1206,336 C1154,352 1094,340 1054,310 C1002,326 942,318 902,288 C846,304 750,294 718,248 Z" />
+            </g>
+
+            <!-- Clean Gnarled Main Trunk with Root Flare -->
+            <path
+              d="M1214,734 C1238,712 1252,678 1254,630 C1256,568 1250,512 1234,458 C1218,408 1190,368 1148,332 L1172,318 C1220,358 1256,404 1278,458 C1298,512 1304,572 1304,634 C1304,682 1316,714 1344,734 C1302,738 1254,738 1214,734 Z"
+              fill="url(#barkPrimary)"
+            />
+
+            <!-- Sweeping Main Overarching Bough (Left over the Bench) -->
+            <path
+              d="M1168,342 C1116,294 1048,262 968,246 C892,230 812,238 738,262 L742,268 C814,248 892,244 966,262 C1040,280 1102,312 1152,356 Z"
+              fill="url(#barkPrimary)"
+            />
+
+            <!-- Right Sweeping Bough -->
+            <path
+              d="M1258,452 C1292,398 1348,354 1422,322 L1418,314 C1344,344 1286,386 1244,436 Z"
+              fill="#170409"
+            />
+
+            <!-- Upper Center & Upper Left Forked Limbs -->
+            <path
+              d="M1160,336 C1148,274 1164,216 1206,168 L1198,162 C1152,212 1134,272 1144,338 Z"
+              fill="#160308"
+            />
+            <path
+              d="M1044,274 C1018,218 972,174 912,146 L908,153 C964,180 1006,224 1030,278 Z"
+              fill="#160308"
+            />
+            <path
+              d="M1248,392 C1294,352 1348,328 1404,322 L1402,314 C1344,320 1288,344 1240,382 Z"
+              fill="#140307"
+            />
+
+            <!-- Secondary Fine Branches & Drooping Overhang Twigs above Bench -->
+            <path
+              d="M1142,340 C1094,336 1044,348 994,376 M1088,284 C1062,232 1024,186 968,154 M1248,452 C1292,422 1344,404 1398,398 M914,232 C874,252 838,282 812,314"
+              fill="none"
+              stroke="#140307"
+              stroke-width="6.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M1044,354 C1018,370 996,392 982,416 M1124,340 C1106,368 1096,396 1094,424 M858,242 C822,262 794,288 776,318 M1296,424 C1324,432 1352,446 1374,466"
+              fill="none"
+              stroke="#19040A"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <!-- Moonlight Rim Highlight on Bark -->
+            <path
+              d="M1234,458 C1218,408 1190,368 1148,332 C1096,288 1036,260 968,246 C892,230 812,238 738,262 M1258,452 C1292,398 1348,354 1422,322"
+              fill="none"
+              stroke="#FFD6E0"
+              stroke-opacity="0.3"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+
+            <!-- Mid-Tone Layered Sakura Blossom Clusters (Organic Scalloped Clouds) -->
+            <g fill="#E0567B" opacity="0.9">
+              <path d="M708,246 C700,214 734,186 776,192 C798,162 854,158 886,184 C918,164 972,174 992,208 C1006,236 974,264 934,260 C896,278 836,276 802,258 C760,274 718,268 708,246 Z" />
+              <path d="M936,204 C926,162 968,124 1022,130 C1054,98 1126,98 1166,136 C1202,120 1258,136 1274,174 C1288,214 1246,248 1196,244 C1154,266 1084,264 1044,242 C998,256 948,238 936,204 Z" />
+              <path d="M1194,254 C1188,208 1232,168 1292,174 C1330,144 1404,154 1438,202 C1468,242 1456,306 1412,334 C1374,356 1316,348 1284,322 C1238,324 1198,294 1194,254 Z" />
+              <path d="M1018,304 C1014,274 1048,250 1088,256 C1116,242 1164,252 1178,282 C1188,312 1152,336 1114,330 C1078,342 1026,328 1018,304 Z" />
+              <path d="M1282,368 C1280,336 1316,312 1358,318 C1392,306 1436,324 1442,356 C1448,388 1412,414 1368,408 C1328,414 1286,396 1282,368 Z" />
+            </g>
+
+            <!-- Soft Pink Sakura Mid-Highlights -->
+            <g fill="#FF8DA9" opacity="0.9">
+              <path d="M726,226 C724,198 756,176 794,182 C818,158 866,158 892,182 C864,202 802,216 726,226 Z" />
+              <path d="M954,180 C950,146 988,116 1036,124 C1068,96 1132,102 1164,136 C1132,158 1044,184 954,180 Z" />
+              <path d="M1178,196 C1184,158 1228,132 1280,142 C1322,126 1384,142 1408,182 C1368,202 1268,216 1178,196 Z" />
+              <path d="M1044,284 C1046,260 1076,244 1110,250 C1134,242 1164,254 1170,276 C1140,288 1084,292 1044,284 Z" />
+              <path d="M1302,348 C1304,324 1336,308 1372,314 C1400,308 1428,324 1430,348 C1396,358 1338,360 1302,348 Z" />
+            </g>
+
+            <!-- Moonlit Outer Blossom Crowns & Scattered Petals Along Twigs -->
+            <g fill="#FFC2D1" opacity="0.86">
+              <path d="M746,206 C752,186 782,172 814,178 C834,162 868,164 884,178 C854,184 794,196 746,206 Z" />
+              <path d="M976,156 C982,128 1018,108 1058,116 C1086,98 1134,104 1156,126 C1118,134 1040,146 976,156 Z" />
+              <path d="M1208,166 C1222,140 1262,126 1302,138 C1336,130 1374,144 1392,168 C1352,172 1272,174 1208,166 Z" />
+              <path d="M776,304 C784,290 806,288 818,300 C808,312 786,314 776,304 Z" />
+              <path d="M974,404 C982,390 1004,390 1014,402 C1004,414 984,414 974,404 Z" />
+              <path d="M1080,414 C1088,400 1110,400 1120,412 C1110,424 1090,424 1080,414 Z" />
+            </g>
+
+            <!-- Crisp Moonlight Silvered Edges (#FFE6EE) -->
+            <g fill="#FFE6EE" opacity="0.68">
+              <ellipse cx="835" cy="170" rx="28" ry="10" />
+              <ellipse cx="1075" cy="112" rx="38" ry="12" />
+              <ellipse cx="1296" cy="138" rx="34" ry="11" />
+              <circle cx="994" cy="398" r="5.5" />
+              <circle cx="1098" cy="408" r="6" />
+              <circle cx="798" cy="298" r="5" />
+            </g>
+          </g>
+
+          <!-- Traditional Dark-Wood Park Bench & Natural Couple Silhouette Linked by Akai Ito -->
+          <g class="scene-couple" transform="translate(972, 594)">
+            <!-- Soft Ground Shadow & Subtle Moonlit Path Highlight -->
+            <ellipse cx="116" cy="126" rx="116" ry="15" fill="#090103" opacity="0.78" />
+            <ellipse cx="116" cy="124" rx="88" ry="8" fill="#2A0812" opacity="0.45" />
+
+            <!-- Detailed Wooden Garden Bench -->
+            <g>
+              <!-- Rear Frame & Wrought-Iron Supports -->
+              <rect x="26" y="34" width="6" height="86" rx="2" fill="#120307" stroke="#3F1521" stroke-width="1" />
+              <rect x="200" y="34" width="6" height="86" rx="2" fill="#120307" stroke="#3F1521" stroke-width="1" />
+              <!-- Backrest Wooden Slats with subtle moonlit top edge -->
+              <rect x="18" y="38" width="196" height="10" rx="2.5" fill="#1E060D" stroke="#4D1B2A" stroke-width="1" />
+              <line x1="20" y1="39" x2="212" y2="39" stroke="#FFD6E0" stroke-opacity="0.22" stroke-width="1" />
+              <rect x="18" y="53" width="196" height="10" rx="2.5" fill="#19050B" stroke="#431623" stroke-width="1" />
+              <!-- Curved Side Armrests -->
+              <path d="M16,66 Q16,56 28,56 L36,56 L36,78" fill="none" stroke="#3D1420" stroke-width="4" stroke-linecap="round" />
+              <path d="M216,66 Q216,56 204,56 L196,56 L196,78" fill="none" stroke="#3D1420" stroke-width="4" stroke-linecap="round" />
+              <!-- Seat Planks -->
+              <rect x="14" y="76" width="204" height="11" rx="3" fill="#21060E" stroke="#531D2D" stroke-width="1.1" />
+              <line x1="16" y1="77" x2="216" y2="77" stroke="#FFD6E0" stroke-opacity="0.24" stroke-width="1" />
+              <!-- Front Legs & Crossbar -->
+              <rect x="30" y="87" width="8" height="35" rx="2" fill="#120307" stroke="#3B131F" stroke-width="1" />
+              <rect x="194" y="87" width="8" height="35" rx="2" fill="#120307" stroke="#3B131F" stroke-width="1" />
+              <rect x="38" y="102" width="156" height="4" rx="1.5" fill="#150308" />
+            </g>
+
+            <!-- Left Person (Natural Seated Silhouette, Soft Coat & Flowing Hair) -->
+            <g>
+              <!-- Seated Legs & Shoes -->
+              <path
+                d="M72,82 L94,82 C98,95 96,110 94,121 L86,121 C86,110 85,98 81,92 L74,92 Z"
+                fill="#0D0104"
+              />
+              <path
+                d="M64,82 L84,82 C87,96 86,110 84,121 L76,121 C76,109 75,98 71,92 L64,92 Z"
+                fill="#110206"
+              />
+              <ellipse cx="92" cy="122" rx="7.5" ry="3" fill="#0D0104" />
+              <ellipse cx="81" cy="122" rx="7" ry="3" fill="#110206" />
+
+              <!-- Torso & Long Coat Draping onto Bench -->
+              <path
+                d="M62,79 C59,66 61,48 67,38 C71,32 78,30 85,32 C92,34 96,42 96,54 C97,64 98,74 96,82 C85,84 72,83 62,79 Z"
+                fill="#0E0205"
+              />
+              <!-- Head & Soft Layered Hair (turned gently right) -->
+              <path
+                d="M71,33 C67,29 66,21 69,14 C72,7 81,5 88,9 C94,13 95,21 91,27 C89,30 86,32 83,33 Z"
+                fill="#0E0205"
+              />
+              <!-- Hair tail / soft shoulder lock -->
+              <path
+                d="M68,20 C63,26 61,35 64,43 C67,40 70,35 71,30 Z"
+                fill="#130308"
+              />
+              <!-- Natural Reaching Arm & Hand -->
+              <path
+                d="M87,42 C93,50 97,59 102,65 C104,67 107,69 109,68 C108,65 104,61 101,56 C98,50 94,43 91,38 Z"
+                fill="#120207"
+              />
+              <!-- Moonlit Rim Highlights -->
+              <path
+                d="M69,14 C72,7 81,5 88,9 M67,38 C63,46 61,58 62,74 M87,42 C92,49 96,58 102,65"
+                fill="none"
+                stroke="#FFD6E0"
+                stroke-opacity="0.48"
+                stroke-width="1.15"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Right Person (Natural Seated Silhouette, Leaning Softly Inward) -->
+            <g>
+              <!-- Seated Legs & Shoes -->
+              <path
+                d="M128,82 L152,82 L147,122 L139,122 L140,94 L126,93 Z"
+                fill="#0D0104"
+              />
+              <path
+                d="M138,82 L162,82 L158,122 L150,122 L150,94 L138,93 Z"
+                fill="#120207"
+              />
+              <ellipse cx="142" cy="123" rx="8" ry="3.2" fill="#0D0104" />
+              <ellipse cx="153" cy="123" rx="8" ry="3.2" fill="#120207" />
+
+              <!-- Torso & Tailored Jacket Silhouette -->
+              <path
+                d="M126,82 C124,67 127,48 133,36 C138,28 147,26 155,30 C162,34 166,48 164,66 C163,74 161,79 158,83 C147,84 136,84 126,82 Z"
+                fill="#0E0205"
+              />
+              <!-- Head & Natural Tousled Hair Profile (facing slightly left) -->
+              <path
+                d="M136,28 C134,21 135,12 141,7 C148,2 157,4 161,11 C164,17 161,25 155,29 C150,31 142,31 136,28 Z"
+                fill="#0E0205"
+              />
+              <!-- Natural Inner Reaching Arm & Hand -->
+              <path
+                d="M135,40 C128,48 123,58 119,65 C117,67 115,69 113,68 C115,65 119,60 123,54 C126,48 130,41 133,36 Z"
+                fill="#120207"
+              />
+              <!-- Moonlit Rim Highlights -->
+              <path
+                d="M141,7 C148,2 157,4 161,11 C163,15 163,19 161,23 M155,30 C162,35 165,48 163,66 M135,40 C129,48 124,57 119,65"
+                fill="none"
+                stroke="#FFD6E0"
+                stroke-opacity="0.48"
+                stroke-width="1.15"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Glowing Crimson Thread (Akai Ito) Linking Their Fingers & Trailing Downward -->
+            <path
+              class="akai-ito-hero-thread"
+              d="M106,67 C109,71 113,71 116,67"
+              fill="none"
+              stroke="#FF3B65"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              filter="url(#threadGlow)"
+            />
+            <circle cx="111" cy="69" r="3" fill="#FF3B65" opacity="0.55" filter="url(#threadGlow)" />
+            <path
+              class="akai-ito-hero-trail"
+              d="M111,69 C110,118 45,158 -148,196 C-310,228 -252,256 -252,272"
+              fill="none"
+              stroke="#FF3B65"
+              stroke-width="1.7"
+              stroke-dasharray="4 6"
+              opacity="0.78"
+              filter="url(#threadGlow)"
+            />
+          </g>
+        </svg>
+
+        <!-- Bottom Gradient Vignette blending hero smoothly into page canvas -->
+        <div class="hero-scene__vignette"></div>
+      </div>
+
+      <!-- Hero Editorial Content -->
+      <div class="container hero__content">
+        <p class="hero__eyebrow">
+          <span class="hero__kanji" lang="ja">赤い糸</span>
+          <span>A Nocturnal Chronicle of Chance Encounters</span>
+        </p>
+        <h1 id="hero-title" class="hero__title">Paths Crossed</h1>
+        <p class="hero__subtitle">“Some strangers were always meant to meet.”</p>
+        <p class="hero__description">
+          Discover the invisible connections hidden in two people's life journeys.
+        </p>
+        <div class="hero__actions">
+          <a href="#profiles" id="hero-cta" class="btn btn--primary">
+            <span>Discover Your Connection</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROFILE INPUT SECTION -->
+    <section id="profiles" class="section profiles-section" aria-labelledby="profiles-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter I · Two Separate Lives</span>
+          <h2 id="profiles-heading" class="section-title">Trace Each Journey</h2>
+          <p class="section-lead">
+            Enter the cities where each person has lived, studied, or visited along with the years
+            spent there. The crimson thread will search for moments in time and space where both
+            paths aligned.
+          </p>
+          <div class="section-utility">
+            <button type="button" id="load-sample-btn" class="btn btn--ghost btn--sm">
+              Fill Sample Journeys
+            </button>
+          </div>
+        </div>
+
+        <div class="profiles-grid">
+          <!-- PERSON A CARD -->
+          <article class="lacquer-card profile-card" data-person="A" aria-labelledby="person-a-title">
+            <div class="profile-card__header">
+              <span class="profile-card__badge">Thread I</span>
+              <h3 id="person-a-title" class="profile-card__title">Person A</h3>
+            </div>
+
+            <div class="field">
+              <label for="name-a" class="field__label">Person's Name</label>
+              <input
+                type="text"
+                id="name-a"
+                name="nameA"
+                class="field__input"
+                placeholder="e.g., Aoi Takahashi"
+                autocomplete="off"
+                maxlength="80"
+              />
+            </div>
+
+            <div class="place-builder" aria-label="Add a place for Person A">
+              <div class="place-builder__heading">Add a Chapter</div>
+
+              <div class="place-builder__row">
+                <div class="field">
+                  <label for="city-a" class="field__label">City / Location</label>
+                  <input
+                    type="text"
+                    id="city-a"
+                    class="field__input"
+                    placeholder="e.g., Kyoto"
+                    autocomplete="off"
+                    maxlength="100"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="category-a" class="field__label">Category</label>
+                  <select id="category-a" class="field__select">
+                    <option value="Lived">Lived</option>
+                    <option value="Studied">Studied</option>
+                    <option value="Visited">Visited</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="place-builder__row place-builder__row--years">
+                <div class="field">
+                  <label for="start-a" class="field__label">Start Year</label>
+                  <input
+                    type="number"
+                    id="start-a"
+                    class="field__input"
+                    placeholder="2016"
+                    min="1900"
+                    max="2100"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="end-a" class="field__label">End Year</label>
+                  <input
+                    type="number"
+                    id="end-a"
+                    class="field__input"
+                    placeholder="2020"
+                    min="1900"
+                    max="2100"
+                  />
+                </div>
+
+                <div class="field field--action">
+                  <button type="button" id="add-place-a" class="btn btn--secondary">
+                    Add Place
+                  </button>
+                </div>
+              </div>
+
+              <p id="error-a" class="inline-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="places-list-wrap">
+              <div class="places-list-header">
+                <span>Recorded Places</span>
+                <span id="count-a" class="places-count">0 places</span>
+              </div>
+              <ul id="places-list-a" class="places-list" aria-live="polite">
+                <li class="places-empty">No places added yet. Add the first city above.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Decorative Thread Knot Connector between Person A and Person B -->
+          <div class="profiles-knot" aria-hidden="true">
+            <span class="profiles-knot__line"></span>
+            <span class="profiles-knot__medallion">結</span>
+            <span class="profiles-knot__line"></span>
+          </div>
+
+          <!-- PERSON B CARD -->
+          <article class="lacquer-card profile-card" data-person="B" aria-labelledby="person-b-title">
+            <div class="profile-card__header">
+              <span class="profile-card__badge">Thread II</span>
+              <h3 id="person-b-title" class="profile-card__title">Person B</h3>
+            </div>
+
+            <div class="field">
+              <label for="name-b" class="field__label">Person's Name</label>
+              <input
+                type="text"
+                id="name-b"
+                name="nameB"
+                class="field__input"
+                placeholder="e.g., Ren Sato"
+                autocomplete="off"
+                maxlength="80"
+              />
+            </div>
+
+            <div class="place-builder" aria-label="Add a place for Person B">
+              <div class="place-builder__heading">Add a Chapter</div>
+
+              <div class="place-builder__row">
+                <div class="field">
+                  <label for="city-b" class="field__label">City / Location</label>
+                  <input
+                    type="text"
+                    id="city-b"
+                    class="field__input"
+                    placeholder="e.g., Kyoto"
+                    autocomplete="off"
+                    maxlength="100"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="category-b" class="field__label">Category</label>
+                  <select id="category-b" class="field__select">
+                    <option value="Lived">Lived</option>
+                    <option value="Studied">Studied</option>
+                    <option value="Visited">Visited</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="place-builder__row place-builder__row--years">
+                <div class="field">
+                  <label for="start-b" class="field__label">Start Year</label>
+                  <input
+                    type="number"
+                    id="start-b"
+                    class="field__input"
+                    placeholder="2018"
+                    min="1900"
+                    max="2100"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="end-b" class="field__label">End Year</label>
+                  <input
+                    type="number"
+                    id="end-b"
+                    class="field__input"
+                    placeholder="2021"
+                    min="1900"
+                    max="2100"
+                  />
+                </div>
+
+                <div class="field field--action">
+                  <button type="button" id="add-place-b" class="btn btn--secondary">
+                    Add Place
+                  </button>
+                </div>
+              </div>
+
+              <p id="error-b" class="inline-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="places-list-wrap">
+              <div class="places-list-header">
+                <span>Recorded Places</span>
+                <span id="count-b" class="places-count">0 places</span>
+              </div>
+              <ul id="places-list-b" class="places-list" aria-live="polite">
+                <li class="places-empty">No places added yet. Add the first city above.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3. DISCOVER ACTION & STATUS BAR -->
+        <div class="discover-bar">
+          <button type="button" id="discover-btn" class="btn btn--primary btn--lg">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <span id="discover-btn-label">Discover Overlapping Paths</span>
+          </button>
+
+          <div
+            id="discover-feedback"
+            class="discover-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RESULTS SECTION & 5. BONUS CONSTELLATION MAP -->
+    <section
+      id="results"
+      class="section results-section"
+      aria-labelledby="results-heading"
+      hidden
+    >
+      <div class="container">
+        <!-- Results Header -->
+        <div id="results-header" class="section-header results-header">
+          <span class="section-kicker">Chapter II · The Crimson Thread Revealed</span>
+          <h2 id="results-heading" class="section-title results-title">Your paths crossed!</h2>
+          <p id="results-summary" class="results-summary"></p>
+          <div id="results-counter-pill" class="results-counter-pill"></div>
+        </div>
+
+        <!-- Empty State (shown when 0 overlaps exist) -->
+        <div id="results-empty" class="lacquer-card empty-state" hidden>
+          <div class="empty-state__emblem" aria-hidden="true">糸</div>
+          <h3 class="empty-state__title">Your paths haven’t crossed yet</h3>
+          <p id="empty-state-message" class="empty-state__text">
+            No overlapping cities and years were found between these two journeys. Try adding more
+            places, travels, or study years to uncover a hidden intersection.
+          </p>
+        </div>
+
+        <!-- Populated Results Container -->
+        <div id="results-content" class="results-content" hidden>
+          <!-- Overlapping City Cards -->
+          <div class="results-block">
+            <h3 class="subsection-title">Overlapping Cities</h3>
+            <div id="matches-grid" class="matches-grid"></div>
+          </div>
+
+          <!-- Chronological Timeline -->
+          <div class="results-block">
+            <h3 class="subsection-title">Chronological Timeline of Crossings</h3>
+            <ol id="crossings-timeline" class="timeline"></ol>
+          </div>
+
+          <!-- 5. BONUS: Stylized Poetic Cartography Map with Akai Ito Thread -->
+          <div class="results-block">
+            <div class="map-header">
+              <div>
+                <h3 class="subsection-title">Constellation of Crossings</h3>
+                <p class="map-caption">
+                  A stylized nocturnal chart tracing the crimson thread through every shared city in
+                  chronological order.
+                </p>
+              </div>
+              <span class="map-legend">
+                <span class="map-legend__dot"></span>
+                <span>Akai Ito · Red Thread</span>
+              </span>
+            </div>
+            <div class="lacquer-card map-card">
+              <div id="constellation-map" class="constellation-map" role="region" aria-label="Stylized map connecting matched cities with a red thread"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Colophon Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__knot" aria-hidden="true"></div>
+      <p class="site-footer__brand">Paths Crossed · 赤い糸</p>
+      <p class="site-footer__colophon">
+        An editorial exploration of serendipity, time, and the places that quietly bind two lives.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
